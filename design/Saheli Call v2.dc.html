@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/organic-702a3b09-b016-4558-b237-36389b27ea18/styles.css">
+<script src="_ds/organic-702a3b09-b016-4558-b237-36389b27ea18/_ds_bundle.js"></script>
+<script src="image-slot.js"></script>
+<style>
+body{margin:0;background:radial-gradient(120% 100% at 50% 0%,#efe6d6,#e2d2b6);font-family:var(--font-body),system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+a{color:var(--color-accent-700)}a:hover{color:var(--color-accent-800)}
+.phone{width:384px;height:812px;background:var(--color-bg);border:12px solid #201e1d;border-radius:46px;box-shadow:0 30px 70px rgba(32,30,29,.4);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font:600 12.5px var(--font-body),sans-serif;color:#201e1d;flex:none}
+.batt{width:23px;height:11px;border:1.6px solid #201e1d;border-radius:3px;position:relative;display:inline-block}
+.batt::before{content:"";position:absolute;inset:1.5px;right:6px;background:#201e1d;border-radius:1px}
+.batt::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:#201e1d;border-radius:0 1px 1px 0}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,113,57,.5)}70%{box-shadow:0 0 0 16px rgba(198,113,57,0)}100%{box-shadow:0 0 0 0 rgba(198,113,57,0)}}
+@keyframes pulseRed{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%{box-shadow:0 0 0 18px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+@keyframes scanmove{0%{transform:translateY(-4px)}100%{transform:translateY(184px)}}
+@keyframes sweepY{0%{transform:translateY(0)}100%{transform:translateY(186px)}}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pinpulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+.livedot{width:7px;height:7px;border-radius:50%;background:#e5484d;animation:blink 1.3s infinite;display:inline-block}
+.opt{border:0;cursor:pointer;font-family:var(--font-body),sans-serif;font-weight:600;font-size:15px;padding:12px 15px;border-radius:18px;background:#fff;color:var(--color-accent-800);box-shadow:var(--shadow-sm);text-align:left;transition:transform .12s,background .12s;animation:rise .35s both;line-height:1.25}
+.opt:hover{background:var(--color-accent-100);transform:translateY(-2px)}
+.opt:active{background:var(--color-accent-200)}
+.langbtn{position:relative;border:0;cursor:pointer;background:#fff;border-radius:20px;padding:15px 15px;box-shadow:var(--shadow-sm);text-align:left;font-family:var(--font-body),sans-serif;transition:transform .12s,background .12s;display:flex;flex-direction:column;gap:2px;animation:rise .35s both}
+.langbtn:hover{background:var(--color-accent-100);transform:translateY(-2px)}
+.chip{border:1.5px solid var(--color-accent-200);background:#fff;cursor:pointer;border-radius:999px;padding:10px 15px;font:600 13.5px var(--font-body),sans-serif;color:var(--color-accent-800);display:flex;align-items:center;gap:8px;transition:transform .12s,background .12s}
+.chip:hover{transform:translateY(-1px)}
+.chip[data-on="1"]{background:var(--color-accent);color:#fff;border-color:var(--color-accent)}
+.primary{border:0;cursor:pointer;background:var(--color-accent);color:#fff;border-radius:999px;padding:15px;font-family:var(--font-heading),serif;font-size:16px;width:100%}
+.primary:hover{background:var(--color-accent-600)}
+.txn{display:flex;align-items:center;gap:11px;background:#fff;border-radius:16px;padding:11px 13px;box-shadow:var(--shadow-sm);animation:rise .4s both}
+.corner{position:absolute;width:20px;height:20px;border:2.5px solid rgba(255,255,255,.85)}
+.eqstrip{display:flex;align-items:flex-end;gap:3px;height:100%;width:100%}
+.eqstrip span{flex:1;background:currentColor;border-radius:2px;height:100%;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.eqstrip span:nth-child(3n){animation-duration:.72s}
+.eqstrip span:nth-child(3n+1){animation-duration:1.15s}
+.eqstrip span:nth-child(4n){animation-duration:.9s}
+.eqstrip span:nth-child(2n){animation-delay:.18s}
+.eqstrip span:nth-child(5n){animation-delay:.42s}
+.eqstrip span:nth-child(7n){animation-delay:.63s}
+@keyframes eq{0%,100%{transform:scaleY(.16)}50%{transform:scaleY(1)}}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.75);opacity:0}}
+@keyframes dots{0%,20%{opacity:.2}50%{opacity:1}80%,100%{opacity:.2}}
+image-slot{width:100%;height:100%}
+</style>
+</helmet>
+
+<div class="phone">
+  <div class="sbar">
+    <span>9:41</span>
+    <span style="display:flex;gap:7px;align-items:center">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="#201e1d"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+      <span class="batt"></span>
+    </span>
+  </div>
+
+  <!-- ===== language picker ===== -->
+  <sc-if value="{{ chooseLang }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;z-index:70;background:radial-gradient(120% 90% at 50% 8%,#f7eeDD,#e7d7bb);display:flex;flex-direction:column;padding:60px 26px 34px">
+      <div style="font:600 12px var(--font-body),sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--color-accent-700)">नाबार्ड · NABARD</div>
+      <div style="font-family:var(--font-heading),serif;font-size:44px;line-height:1;margin-top:14px;color:#201e1d">{{ name }}</div>
+      <div style="font-size:14.5px;color:rgba(32,30,29,.6);margin-top:8px;line-height:1.45">आवाज़ से चलने वाला ऋण साक्षात्कार<br><span style="opacity:.8">A voice-led loan interview</span></div>
+      <div style="margin-top:30px;font-family:var(--font-heading),serif;font-size:22px;color:#201e1d">अपनी भाषा चुनें</div>
+      <div style="font-size:13px;color:rgba(32,30,29,.5);margin-bottom:14px">Choose your language</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;overflow-y:auto">
+        <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="6">
+          <button class="langbtn" onClick="{{ lg.onSelect }}" style="opacity:{{ lg.op }}">
+            <span style="font-family:var(--font-heading),serif;font-size:22px;color:#201e1d">{{ lg.label }}</span>
+            <span style="font-size:12px;color:rgba(32,30,29,.5)">{{ lg.sub }}</span>
+            <sc-if value="{{ lg.soon }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:11px;right:11px;font:600 9.5px var(--font-body),sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--color-neutral-200);color:var(--color-neutral-700);padding:3px 7px;border-radius:999px">जल्द · soon</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== incoming call overlay ===== -->
+  <sc-if value="{{ incoming }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 14%,#3a352e,#201e1d);display:flex;flex-direction:column;align-items:center;color:#fff;padding:70px 26px 40px">
+      <div style="font:600 12px var(--font-body),sans-serif;letter-spacing:.09em;text-transform:uppercase;opacity:.6">{{ kicker }}</div>
+      <div style="position:relative;margin-top:46px;width:154px;height:154px">
+        <span style="position:absolute;inset:0;border-radius:50%;border:2px solid var(--color-accent-400);animation:ring 2.2s ease-out infinite"></span>
+        <span style="position:absolute;inset:0;border-radius:50%;border:2px solid var(--color-accent-400);animation:ring 2.2s ease-out infinite;animation-delay:1.1s"></span>
+        <div style="position:absolute;inset:0;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.9)"><image-slot id="agent-feed" shape="rect" placeholder="Saheli" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238a9a6c'/%3E%3Cstop offset='1' stop-color='%23636f45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='400' fill='url(%23sg)'/%3E%3Ccircle cx='150' cy='140' r='115' fill='%23ffffff' opacity='0.12'/%3E%3Cpath d='M30 400 Q150 265 270 400 Z' fill='%23c67139'/%3E%3Cpath d='M74 400 Q150 305 226 400 Z' fill='%23a2531f'/%3E%3Crect x='136' y='188' width='28' height='44' rx='12' fill='%23e6b184'/%3E%3Cellipse cx='150' cy='152' rx='58' ry='64' fill='%23f0c398'/%3E%3Cpath d='M150 74 Q88 78 88 158 Q88 120 150 116 Q212 120 212 158 Q212 78 150 74 Z' fill='%232f2013'/%3E%3Cpath d='M150 70 Q80 74 84 168 L84 128 Q150 100 216 128 L216 168 Q220 74 150 70 Z' fill='%23b0472e' opacity='0.92'/%3E%3Ccircle cx='129' cy='156' r='5.5' fill='%23342115'/%3E%3Ccircle cx='171' cy='156' r='5.5' fill='%23342115'/%3E%3Cpath d='M133 180 Q150 194 167 180' stroke='%23a2531f' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='150' cy='108' r='6' fill='%23d99a1f'/%3E%3Cpath d='M92 150 q-8 6 -6 18' stroke='%23222' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M208 150 q8 6 6 22 q-2 16 -18 22' stroke='%23222' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='198' cy='198' r='7' fill='%23222'/%3E%3C/svg%3E"></image-slot></div>
+      </div>
+      <div style="font-family:var(--font-heading),serif;font-size:31px;margin-top:36px">{{ name }}</div>
+      <div style="opacity:.7;font-size:14px;margin-top:5px">{{ callSubtitle }}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;opacity:.7"><span style="animation:dots 1.4s infinite">●</span><span style="animation:dots 1.4s infinite;animation-delay:.2s">●</span><span style="animation:dots 1.4s infinite;animation-delay:.4s">●</span><span style="margin-left:5px">{{ ringingWord }}</span></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:13px;width:100%">
+        <button onClick="{{ onAnswer }}" style="border:0;cursor:pointer;width:72px;height:72px;border-radius:50%;background:var(--color-accent-2-600);color:#fff;display:grid;place-content:center;box-shadow:0 8px 26px rgba(114,129,87,.55);animation:pulse 1.9s infinite">
+          <svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </button>
+        <span style="font:400 15px var(--font-heading),serif">{{ answerHint }}</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== video stage (persistent) ===== -->
+  <div style="position:relative;flex:none;height:406px;margin:6px 12px 0;border-radius:28px;overflow:hidden;background:#201e1d">
+    <div style="position:absolute;inset:0">
+      <image-slot id="agent-feed" shape="rect" placeholder="Drop Saheli's photo / video still" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238a9a6c'/%3E%3Cstop offset='1' stop-color='%23636f45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='400' fill='url(%23sg)'/%3E%3Ccircle cx='150' cy='140' r='115' fill='%23ffffff' opacity='0.12'/%3E%3Cpath d='M30 400 Q150 265 270 400 Z' fill='%23c67139'/%3E%3Cpath d='M74 400 Q150 305 226 400 Z' fill='%23a2531f'/%3E%3Crect x='136' y='188' width='28' height='44' rx='12' fill='%23e6b184'/%3E%3Cellipse cx='150' cy='152' rx='58' ry='64' fill='%23f0c398'/%3E%3Cpath d='M150 74 Q88 78 88 158 Q88 120 150 116 Q212 120 212 158 Q212 78 150 74 Z' fill='%232f2013'/%3E%3Cpath d='M150 70 Q80 74 84 168 L84 128 Q150 100 216 128 L216 168 Q220 74 150 70 Z' fill='%23b0472e' opacity='0.92'/%3E%3Ccircle cx='129' cy='156' r='5.5' fill='%23342115'/%3E%3Ccircle cx='171' cy='156' r='5.5' fill='%23342115'/%3E%3Cpath d='M133 180 Q150 194 167 180' stroke='%23a2531f' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='150' cy='108' r='6' fill='%23d99a1f'/%3E%3Cpath d='M92 150 q-8 6 -6 18' stroke='%23222' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M208 150 q8 6 6 22 q-2 16 -18 22' stroke='%23222' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='198' cy='198' r='7' fill='%23222'/%3E%3C/svg%3E"></image-slot>
+    </div>
+    <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(32,30,29,.5) 0%,rgba(32,30,29,0) 24%,rgba(32,30,29,0) 44%,rgba(20,18,17,.92) 100%)"></div>
+
+    <div style="position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;background:rgba(32,30,29,.55);color:#fff;font:600 11.5px var(--font-body),sans-serif;padding:5px 11px;border-radius:999px;backdrop-filter:blur(3px)"><span class="livedot"></span>{{ liveWord }} · {{ timerStr }}</div>
+    <button onClick="{{ onMute }}" style="position:absolute;top:14px;right:14px;border:0;cursor:pointer;width:36px;height:36px;border-radius:50%;background:rgba(32,30,29,.55);color:#fff;display:grid;place-content:center;backdrop-filter:blur(3px)" title="Mute">
+      <sc-if value="{{ muted }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></sc-if>
+      <sc-if value="{{ soundOn }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></sc-if>
+    </button>
+
+    <sc-if value="{{ speaking }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:var(--color-accent);color:#fff;font:600 11.5px var(--font-body),sans-serif;padding:6px 13px 6px 11px;border-radius:999px;box-shadow:var(--shadow-md)">
+        <span style="width:30px;height:13px;display:inline-flex"><span class="eqstrip"><span></span><span></span><span></span><span></span><span></span></span></span>
+        {{ speakingWord }}
+      </div>
+    </sc-if>
+
+    <div style="position:absolute;right:14px;bottom:112px;width:88px;height:116px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.9);box-shadow:var(--shadow-md);background:#3a352e">
+      <image-slot id="self-view" shape="rect" placeholder="You" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='wg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e7d3b3'/%3E%3Cstop offset='1' stop-color='%23cdb388'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='160' fill='url(%23wg)'/%3E%3Cpath d='M14 160 Q60 108 106 160 Z' fill='%237a8a5e'/%3E%3Crect x='53' y='74' width='14' height='20' rx='6' fill='%23c99560'/%3E%3Cellipse cx='60' cy='58' rx='25' ry='28' fill='%23d5a06a'/%3E%3Cpath d='M60 30 Q38 32 37 56 Q37 42 60 40 Q83 42 83 56 Q82 32 60 30 Z' fill='%23372417'/%3E%3Ccircle cx='51' cy='60' r='2.6' fill='%23301e12'/%3E%3Ccircle cx='69' cy='60' r='2.6' fill='%23301e12'/%3E%3Cpath d='M52 74 Q60 80 68 74' stroke='%23301e12' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M50 70 Q60 66 70 70' stroke='%23372417' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"></image-slot>
+      <sc-if value="{{ listening }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;border:2px solid #e5484d;border-radius:14px;pointer-events:none"></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;align-items:flex-end;padding:0 8px 5px;color:#fff;pointer-events:none"><span class="eqstrip" style="height:14px"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ speaking }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:16px;right:112px;bottom:86px;height:26px;color:#fff;opacity:.85;pointer-events:none"><span class="eqstrip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    </sc-if>
+
+    <button onClick="{{ onReplay }}" style="position:absolute;left:14px;right:14px;bottom:14px;border:0;cursor:pointer;text-align:left;background:rgba(20,18,17,.5);color:#fff;border-radius:18px;padding:12px 15px;backdrop-filter:blur(5px);display:flex;gap:11px;align-items:flex-start" title="Replay">
+      <span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--color-accent);display:grid;place-content:center;margin-top:1px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+      <span style="flex:1"><span style="display:block;font-family:var(--font-heading),serif;font-size:17px;line-height:1.3">{{ primary }}</span><span style="display:block;font-size:12.5px;opacity:.75;margin-top:3px">{{ secondary }}</span></span>
+    </button>
+  </div>
+
+  <!-- ===== answer tray ===== -->
+  <div style="flex:1;display:flex;flex-direction:column;padding:15px 15px 14px;overflow-y:auto;min-height:0">
+
+    <!-- CHOICE -->
+    <sc-if value="{{ isChoice }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;height:100%;gap:11px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font:600 11px var(--font-body),sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--color-accent-700)">{{ listenHint }}</span>
+          <span style="font-size:11.5px;color:rgba(32,30,29,.5)">{{ badge }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+          <sc-for list="{{ options }}" as="opt" hint-placeholder-count="4">
+            <button class="opt" onClick="{{ opt.onSelect }}">
+              <span style="display:block">{{ opt.label }}</span>
+              <span style="font-weight:400;font-size:11.5px;color:rgba(32,30,29,.5);display:block;margin-top:2px">{{ opt.sub }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTranscript }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--color-accent-2-100);border-radius:14px;padding:10px 13px;font-size:13px;color:var(--color-accent-2-900)">“{{ transcript }}”</div>
+        </sc-if>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+          <button class="primary" style="display:flex;align-items:center;justify-content:center;gap:9px;background:{{ micColor }};animation:{{ micAnim }}"
+            onMouseDown="{{ onListenStart }}" onMouseUp="{{ onListenStop }}" onMouseLeave="{{ onListenStop }}" onTouchStart="{{ onListenStart }}" onTouchEnd="{{ onListenStop }}">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            {{ micLabel }}
+          </button>
+          <sc-if value="{{ noMic }}" hint-placeholder-val="{{ false }}"><span style="text-align:center;font-size:11px;color:rgba(32,30,29,.5)">{{ noMicMsg }}</span></sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- WORKPLACE VIDEO -->
+    <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;gap:11px">
+        <span style="font:600 11px var(--font-body),sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--color-accent-700)">{{ vfLabel }}</span>
+        <div style="position:relative;border-radius:20px;overflow:hidden;background:#201e1d;flex:1;min-height:150px">
+          <image-slot id="workplace-video" shape="rect" placeholder="अपना कार्यस्थल दिखाएँ · your workplace" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23cfe0e6'/%3E%3Cstop offset='1' stop-color='%23efe6d6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='320' height='240' fill='url(%23sky)'/%3E%3Ccircle cx='266' cy='48' r='24' fill='%23e6b34d' opacity='0.85'/%3E%3Crect y='168' width='320' height='72' fill='%238a9a6c'/%3E%3Crect y='158' width='320' height='16' fill='%237a8a5e'/%3E%3Crect x='58' y='96' width='150' height='74' fill='%23f2ead9'/%3E%3Cpath d='M48 96 L133 58 L218 96 Z' fill='%23b0472e'/%3E%3Crect x='120' y='126' width='26' height='44' fill='%236a4a2e'/%3E%3Crect x='74' y='110' width='22' height='18' fill='%23c9d6b0'/%3E%3Crect x='170' y='110' width='22' height='18' fill='%23c9d6b0'/%3E%3Cellipse cx='70' cy='196' rx='15' ry='11' fill='%23fff'/%3E%3Ccircle cx='58' cy='192' r='2' fill='%23a2531f'/%3E%3Cellipse cx='120' cy='206' rx='15' ry='11' fill='%23fbf5ea'/%3E%3Ccircle cx='108' cy='202' r='2' fill='%23a2531f'/%3E%3Cellipse cx='210' cy='200' rx='15' ry='11' fill='%23fff'/%3E%3Ccircle cx='197' cy='197' r='2' fill='%23a2531f'/%3E%3Cellipse cx='265' cy='210' rx='15' ry='11' fill='%23fbf5ea'/%3E%3C/svg%3E"></image-slot>
+          <div class="corner" style="top:12px;left:12px;border-right:0;border-bottom:0;border-radius:6px 0 0 0"></div>
+          <div class="corner" style="top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 6px 0 0"></div>
+          <div class="corner" style="bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 6px"></div>
+          <div class="corner" style="bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 6px 0"></div>
+          <sc-if value="{{ videoRec }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:rgba(229,72,77,.92);color:#fff;font:600 11px var(--font-body),sans-serif;padding:5px 11px;border-radius:999px"><span class="livedot" style="background:#fff"></span>REC · {{ videoTime }}</div>
+          </sc-if>
+          <sc-if value="{{ videoDone }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ videoTags }}" as="tg" hint-placeholder-count="3"><span style="background:rgba(122,138,94,.92);color:#fff;font:600 10.5px var(--font-body),sans-serif;padding:4px 9px;border-radius:999px">✓ {{ tg }}</span></sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <p style="margin:0;font-size:12px;color:rgba(32,30,29,.55);line-height:1.4">{{ vfHint }}</p>
+        <sc-if value="{{ videoIdle }}" hint-placeholder-val="{{ true }}">
+          <button class="primary" onClick="{{ onRecord }}" style="display:flex;align-items:center;justify-content:center;gap:9px;background:#e5484d"><span style="width:14px;height:14px;border-radius:50%;background:#fff"></span>{{ recCta }}</button>
+        </sc-if>
+        <sc-if value="{{ videoRec }}" hint-placeholder-val="{{ false }}">
+          <div style="height:6px;background:var(--color-neutral-200);border-radius:3px;overflow:hidden"><div style="width:{{ videoPct }}%;height:100%;background:#e5484d;transition:width .12s"></div></div>
+        </sc-if>
+        <sc-if value="{{ videoDone }}" hint-placeholder-val="{{ false }}">
+          <button class="primary" onClick="{{ onContinue }}">{{ continueWord }}</button>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- GEOTAG -->
+    <sc-if value="{{ isGeo }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;gap:11px">
+        <span style="font:600 11px var(--font-body),sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--color-accent-700)">{{ geoLabel }}</span>
+        <div style="position:relative;border-radius:20px;overflow:hidden;flex:1;min-height:150px;background:linear-gradient(135deg,#e7ddc4,#d9e0c6)">
+          <div style="position:absolute;width:120px;height:120px;border-radius:50%;background:var(--color-accent-2-200);top:-30px;left:-20px;opacity:.7"></div>
+          <div style="position:absolute;width:90px;height:90px;border-radius:50%;background:var(--color-accent-2-300);bottom:-20px;right:20px;opacity:.6"></div>
+          <div style="position:absolute;width:70px;height:70px;border-radius:50%;background:var(--color-accent-100);top:40px;right:-15px;opacity:.7"></div>
+          <div style="position:absolute;left:0;right:0;top:44%;height:9px;background:rgba(255,255,255,.75);transform:rotate(-8deg)"></div>
+          <div style="position:absolute;top:0;bottom:0;left:38%;width:7px;background:rgba(255,255,255,.6);transform:rotate(6deg)"></div>
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:20px;height:20px">
+            <span style="position:absolute;inset:0;border-radius:50%;background:var(--color-accent);animation:pinpulse 1.8s ease-out infinite"></span>
+            <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);width:22px;height:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--color-accent)" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.4-7-11a7 7 0 0 1 14 0c0 4.6-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff" stroke="none"/></svg></span>
+          </div>
+          <sc-if value="{{ geoLocating }}" hint-placeholder-val="{{ true }}">
+            <div style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--color-accent-400),transparent);animation:sweepY 1.6s linear infinite"></div>
+            <div style="position:absolute;left:12px;bottom:12px;background:rgba(32,30,29,.7);color:#fff;font:600 11px var(--font-body),sans-serif;padding:5px 11px;border-radius:999px">{{ geoStatus }} · {{ geoPct }}%</div>
+          </sc-if>
+        </div>
+        <sc-if value="{{ geoDone }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border-radius:18px;padding:13px 15px;box-shadow:var(--shadow-sm);animation:rise .4s both">
+            <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-heading),serif;font-size:17px;color:#201e1d"><span style="color:var(--color-accent-2-700)">✓</span>{{ geoDoneWord }}</div>
+            <div style="font-size:14px;font-weight:600;margin-top:6px">{{ geoVillage }}</div>
+            <div style="font-size:12.5px;color:rgba(32,30,29,.55)">{{ geoDistrict }}</div>
+            <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:rgba(32,30,29,.6)"><span>{{ geoCoords }}</span><span>{{ geoAcc }}</span></div>
+          </div>
+        </sc-if>
+        <button class="primary" onClick="{{ onContinue }}" style="margin-top:auto;opacity:{{ geoContinueOp }}">{{ continueWord }}</button>
+      </div>
+    </sc-if>
+
+    <!-- ASSETS -->
+    <sc-if value="{{ isAssets }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;gap:11px">
+        <span style="font:600 11px var(--font-body),sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--color-accent-700)">{{ assetLabel }}</span>
+
+        <sc-if value="{{ assetSelect }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;height:100%;gap:11px">
+            <p style="margin:0;font-size:13px;color:rgba(32,30,29,.6);line-height:1.4">{{ assetSelectHint }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:9px">
+              <sc-for list="{{ assetChips }}" as="a" hint-placeholder-count="4">
+                <button class="chip" data-on="{{ a.on }}" onClick="{{ a.onToggle }}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                  {{ a.label }}
+                </button>
+              </sc-for>
+            </div>
+            <div style="margin-top:auto">
+              <button class="primary" onClick="{{ onScanAssets }}" style="opacity:{{ scanReadyOp }}"><span style="display:inline-flex;align-items:center;gap:8px;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>{{ scanCta }}</span></button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ assetScanning }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;height:100%;gap:11px">
+            <div style="position:relative;border-radius:20px;overflow:hidden;background:#201e1d;flex:1;min-height:150px">
+              <image-slot id="asset-photo" shape="rect" placeholder="गाड़ी कैमरे के सामने · vehicle in frame" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='ag' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%233a352e'/%3E%3Cstop offset='1' stop-color='%23201e1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='320' height='200' fill='url(%23ag)'/%3E%3Crect y='150' width='320' height='50' fill='%232a2723'/%3E%3Ccircle cx='84' cy='150' r='34' fill='%23111' stroke='%23555' stroke-width='5'/%3E%3Ccircle cx='84' cy='150' r='13' fill='%23888'/%3E%3Ccircle cx='236' cy='150' r='34' fill='%23111' stroke='%23555' stroke-width='5'/%3E%3Ccircle cx='236' cy='150' r='13' fill='%23888'/%3E%3Cpath d='M84 150 L150 150 L168 120 L210 120 L236 150' stroke='%23c67139' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath d='M150 150 L128 116 L108 116' stroke='%23c67139' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M120 116 L104 100' stroke='%23ccc' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='120' y='168' width='92' height='22' rx='3' fill='%23fff'/%3E%3Ctext x='166' y='184' font-family='Arial' font-size='12' font-weight='bold' text-anchor='middle' fill='%23111'%3ERJ14 SG 4821%3C/text%3E%3C/svg%3E"></image-slot>
+              <div style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--color-accent-300),transparent);animation:sweepY 1.4s linear infinite"></div>
+              <div class="corner" style="top:12px;left:12px;border-right:0;border-bottom:0"></div>
+              <div class="corner" style="top:12px;right:12px;border-left:0;border-bottom:0"></div>
+              <div class="corner" style="bottom:12px;left:12px;border-right:0;border-top:0"></div>
+              <div class="corner" style="bottom:12px;right:12px;border-left:0;border-top:0"></div>
+              <div style="position:absolute;left:12px;bottom:12px;background:rgba(32,30,29,.7);color:#fff;font:600 11px var(--font-body),sans-serif;padding:5px 11px;border-radius:999px">{{ scanStatus }} · {{ assetPct }}%</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ assetDone }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;height:100%;gap:9px">
+            <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:0">
+              <sc-for list="{{ assetResults }}" as="r" hint-placeholder-count="2">
+                <div class="txn" style="align-items:flex-start">
+                  <span style="width:36px;height:36px;border-radius:11px;background:var(--color-accent-100);color:var(--color-accent-800);display:grid;place-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
+                  <span style="flex:1;font-size:13px;line-height:1.3"><b>{{ r.label }}</b> · {{ r.model }}<br><span style="color:rgba(32,30,29,.5);font-size:11.5px">{{ r.plateLabel }} {{ r.plate }}</span></span>
+                  <span style="text-align:right;flex:none"><span style="font-family:var(--font-heading),serif;font-size:14px;color:var(--color-accent-2-800)">{{ r.value }}</span><br><span style="font-size:10px;color:rgba(32,30,29,.45)">{{ r.confidence }}</span></span>
+                </div>
+              </sc-for>
+              <div style="display:flex;justify-content:space-between;align-items:center;background:var(--color-accent-2-100);border-radius:14px;padding:11px 14px"><span style="font-size:12.5px;color:var(--color-accent-2-800);font-weight:600">{{ assetTotalWord }}</span><span style="font-family:var(--font-heading),serif;font-size:18px;color:var(--color-accent-2-900)">{{ assetTotal }}</span></div>
+            </div>
+            <button class="primary" onClick="{{ onContinue }}">{{ continueWord }}</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- SMS / UPI SCAN -->
+    <sc-if value="{{ isSms }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;gap:11px">
+        <div style="border-radius:22px;background:#201e1d;color:#fff;padding:15px 18px;position:relative;overflow:hidden;flex:none">
+          <div style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--color-accent-300),transparent);animation:scanmove 2.2s linear infinite"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 11px var(--font-body),sans-serif;letter-spacing:.07em;text-transform:uppercase;opacity:.6">{{ scanLabel }}</span><span style="display:flex;align-items:center;gap:6px;font-size:12px"><span class="livedot" style="background:var(--color-accent-400)"></span>142 {{ msgWord }}</span></div>
+          <div style="font-family:var(--font-heading),serif;font-size:27px;margin-top:8px">{{ incomeEst }}<span style="font-size:13px;font-family:var(--font-body);opacity:.6;font-weight:400"> {{ perMonthWord }}</span></div>
+          <div style="height:6px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:12px;overflow:hidden"><div style="width:{{ scanPct }}%;height:100%;background:var(--color-accent-400);border-radius:3px;transition:width .12s"></div></div>
+          <div style="font-size:11px;opacity:.55;margin-top:6px">{{ scanPct }}% · {{ scanSub }}</div>
+        </div>
+        <span style="font:600 11px var(--font-body),sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--color-accent-700)">{{ creditsLabel }}</span>
+        <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ credits }}" as="c" hint-placeholder-count="3">
+            <div class="txn" style="opacity:{{ c.op }}">
+              <span style="width:32px;height:32px;border-radius:9px;background:{{ c.bg }};color:{{ c.fg }};display:grid;place-content:center;font:700 10px var(--font-body),sans-serif;flex:none">{{ c.tag }}</span>
+              <span style="flex:1;font-size:13px;line-height:1.25"><b>{{ c.name }}</b><br><span style="color:rgba(32,30,29,.5);font-size:11.5px">{{ c.meta }}</span></span>
+              <span style="font-family:var(--font-heading),serif;font-size:15px;color:{{ c.fg2 }}">{{ c.amt }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <button class="primary" onClick="{{ onContinue }}" style="opacity:{{ continueOp }}">{{ scanCtaSms }}</button>
+        <div style="text-align:center;font-size:11px;color:rgba(32,30,29,.45)">{{ consentNote }}</div>
+      </div>
+    </sc-if>
+
+    <!-- CONFIRMATION -->
+    <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;gap:12px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:46px;height:46px;border-radius:50%;background:var(--color-accent-2-500);display:grid;place-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><div style="font-family:var(--font-heading),serif;font-size:20px;line-height:1.1">{{ sentTitle }}</div><div style="font-size:12.5px;color:rgba(32,30,29,.55)">{{ refWord }} {{ refNo }} · {{ qTotal }} {{ answersWord }}</div></div>
+        </div>
+        <div style="background:var(--color-accent-2-100);border-radius:20px;padding:14px 16px">
+          <div style="font:600 11px var(--font-body),sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-2-700);margin-bottom:8px">{{ profileTitle }}</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ summary }}" as="s" hint-placeholder-count="5">
+              <div style="display:flex;justify-content:space-between;gap:12px;font-size:13.5px"><span style="color:rgba(32,30,29,.6)">{{ s.k }}</span><span style="font-weight:600;text-align:right">{{ s.v }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#201e1d;color:#fff;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.06em">{{ readinessWord }}</div><div style="font-family:var(--font-heading),serif;font-size:22px;margin-top:2px">{{ strongWord }}</div></div>
+          <div style="text-align:right"><div style="font-family:var(--font-heading),serif;font-size:30px;color:var(--color-accent-300)">82</div><div style="font-size:10.5px;opacity:.55">{{ scoreWord }}</div></div>
+        </div>
+        <p style="font-size:12.5px;color:rgba(32,30,29,.6);line-height:1.5;margin:0">{{ confirmNote }}</p>
+        <button class="primary" onClick="{{ onRestart }}" style="margin-top:auto;background:transparent;color:var(--color-accent-700);border:1.5px solid var(--color-accent-300)">{{ restartWord }}</button>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:432,&quot;height&quot;:860},&quot;startLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ask&quot;,&quot;hi&quot;,&quot;en&quot;],&quot;default&quot;:&quot;ask&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Setup&quot;},&quot;agentName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;सहेली&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Setup&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.plan = [
+      { id:'work', kind:'choice', hi:'नमस्ते! आप किस तरह का काम करते हैं?', en:'Namaste! What kind of work do you do?',
+        options:[{v:'poultry',hi:'मुर्गी पालन',en:'Poultry'},{v:'fish',hi:'मछली पालन',en:'Fish farm'},{v:'dairy',hi:'पशुपालन',en:'Dairy & cattle'},{v:'horti',hi:'बागवानी',en:'Horticulture'},{v:'fpo',hi:'किसान संगठन',en:'FPO member'}] },
+      { id:'scale', kind:'choice', when:a=>a.work==='poultry', hi:'अभी आपके पास कितने मुर्गे-मुर्गियाँ हैं?', en:'How many birds in your flock now?',
+        options:[{v:'s',hi:'500 – 1,000',en:'500 – 1,000'},{v:'m',hi:'1,000 – 2,000',en:'1,000 – 2,000'},{v:'l',hi:'2,000 – 5,000',en:'2,000 – 5,000'},{v:'xl',hi:'5,000 से ज़्यादा',en:'5,000+'}] },
+      { id:'scale', kind:'choice', when:a=>a.work&&a.work!=='poultry', hi:'आपका कारोबार कितना बड़ा है?', en:'How big is your operation?',
+        options:[{v:'s',hi:'छोटा',en:'Small'},{v:'m',hi:'मध्यम',en:'Medium'},{v:'l',hi:'बड़ा',en:'Large'}] },
+      { id:'years', kind:'choice', hi:'आप कितने साल से यह काम कर रहे हैं?', en:'How many years in this business?',
+        options:[{v:'0',hi:'2 साल से कम',en:'Under 2 years'},{v:'2',hi:'2 – 5 साल',en:'2 – 5 years'},{v:'5',hi:'5 – 10 साल',en:'5 – 10 years'},{v:'10',hi:'10 साल से ज़्यादा',en:'Over 10 years'}] },
+      { id:'revenue', kind:'choice', hi:'आप महीने में करीब कितना कमाते हैं?', en:'Roughly how much do you earn per month?',
+        options:[{v:'a',hi:'₹25,000 से कम',en:'Under ₹25,000'},{v:'b',hi:'₹25 – 50 हज़ार',en:'₹25k – ₹50k'},{v:'c',hi:'₹50 हज़ार – 1 लाख',en:'₹50k – ₹1 lakh'},{v:'d',hi:'₹1 लाख से ज़्यादा',en:'Over ₹1 lakh'}] },
+      { id:'feed', kind:'choice', hi:'चारे-दाने पर महीने का कितना खर्च आता है?', en:'Monthly feed / input cost?',
+        options:[{v:'a',hi:'₹20 हज़ार से कम',en:'Under ₹20k'},{v:'b',hi:'₹20 – 40 हज़ार',en:'₹20k – ₹40k'},{v:'c',hi:'₹40 – 80 हज़ार',en:'₹40k – ₹80k'},{v:'d',hi:'₹80 हज़ार से ज़्यादा',en:'Over ₹80k'}] },
+      { id:'labour', kind:'choice', hi:'आपके साथ कितने लोग काम करते हैं?', en:'How many people work with you?',
+        options:[{v:'0',hi:'सिर्फ़ मैं',en:'Just me'},{v:'1',hi:'1 – 2 सहायक',en:'1 – 2 helpers'},{v:'3',hi:'3 – 5 सहायक',en:'3 – 5 helpers'},{v:'5',hi:'5 से ज़्यादा',en:'More than 5'}] },
+      { id:'loan', kind:'choice', hi:'क्या आपका कोई और कर्ज़ या लोन चल रहा है?', en:'Any existing loan or EMI right now?',
+        options:[{v:'yes',hi:'हाँ, है',en:'Yes, I have one'},{v:'no',hi:'नहीं, कोई नहीं',en:'No, none'}] },
+      { id:'emi', kind:'choice', when:a=>a.loan==='yes', hi:'उसकी महीने की किश्त कितनी है?', en:'What is the monthly EMI?',
+        options:[{v:'a',hi:'₹5,000 से कम',en:'Under ₹5,000'},{v:'b',hi:'₹5 – 10 हज़ार',en:'₹5k – ₹10k'},{v:'c',hi:'₹10 – 20 हज़ार',en:'₹10k – ₹20k'},{v:'d',hi:'₹20 हज़ार से ज़्यादा',en:'Over ₹20k'}] },
+      { id:'collateral', kind:'choice', hi:'ज़मीन या शेड आपके नाम पर है?', en:'Do you own the land or shed?',
+        options:[{v:'own',hi:'अपनी ज़मीन + शेड',en:'Own land + shed'},{v:'shed',hi:'सिर्फ़ शेड',en:'Own shed only'},{v:'rent',hi:'किराये पर',en:'Rented'},{v:'family',hi:'परिवार की ज़मीन',en:'Family land'}] },
+      { id:'household', kind:'choice', hi:'घर का महीने का खर्च कितना है?', en:'Monthly household expenses?',
+        options:[{v:'a',hi:'₹10 हज़ार से कम',en:'Under ₹10k'},{v:'b',hi:'₹10 – 20 हज़ार',en:'₹10k – ₹20k'},{v:'c',hi:'₹20 – 30 हज़ार',en:'₹20k – ₹30k'},{v:'d',hi:'₹30 हज़ार से ज़्यादा',en:'Over ₹30k'}] },
+      { id:'risk', kind:'choice', hi:'पिछले साल कोई बीमारी या नुकसान हुआ था?', en:'Any disease or loss in the last year?',
+        options:[{v:'none',hi:'कोई नुकसान नहीं',en:'No loss'},{v:'small',hi:'थोड़ा नुकसान',en:'Small loss'},{v:'big',hi:'बड़ा नुकसान (बीमारी)',en:'Big loss (disease)'},{v:'weather',hi:'मौसम / बाढ़',en:'Weather / flood'}] },
+      { id:'video', kind:'video', hi:'अब अपने कार्यस्थल का एक छोटा वीडियो बनाइए।', en:'Now record a short video of your workplace.' },
+      { id:'geo', kind:'geo', hi:'अपने कार्यस्थल को नक्शे पर जियोटैग कीजिए।', en:'Geotag your workplace on the map.' },
+      { id:'assets', kind:'assets', hi:'अपनी संपत्ति दिखाइए — कार, बाइक या साइकिल।', en:'Show your assets — car, bike or cycle.' },
+      { id:'sms', kind:'sms', hi:'अब ज़रा आपके UPI मैसेज देख लेती हूँ।', en:'Now let me read your UPI payment SMS.' },
+      { id:'done', kind:'confirm', hi:'बस हो गया! धन्यवाद — सब कुछ नाबार्ड को भेज दिया।', en:'All done! Thank you — everything has gone to NABARD.' },
+    ];
+    this.credits = [
+      { tag:'PP', bg:'var(--color-accent-2-200)', fg:'var(--color-accent-2-800)', fg2:'var(--color-accent-2-800)', name:'Ramesh Egg Traders', meta:'PhonePe · 14 जुल · बिक्री', amt:'+₹4,200', op:1 },
+      { tag:'GP', bg:'var(--color-accent-100)', fg:'var(--color-accent-800)', fg2:'var(--color-accent-2-800)', name:'मंडी समिति', meta:'GPay · 12 जुल · बिक्री', amt:'+₹9,750', op:1 },
+      { tag:'BHIM', bg:'var(--color-accent-2-200)', fg:'var(--color-accent-2-800)', fg2:'var(--color-accent-2-800)', name:'Sunrise Hatchery', meta:'BHIM · 09 जुल · बिक्री', amt:'+₹6,500', op:1 },
+      { tag:'↓', bg:'var(--color-neutral-200)', fg:'var(--color-neutral-700)', fg2:'var(--color-neutral-700)', name:'Suguna Feeds', meta:'डेबिट · 10 जुल · चारा', amt:'−₹6,300', op:.7 },
+    ];
+    this.assetCatalog = [
+      { v:'bike', hi:'बाइक', en:'Motorcycle', model:'Hero Splendor+', plate:'RJ14 SG 4821', val:52000, conf:'96%' },
+      { v:'car', hi:'कार', en:'Car', model:'Maruti Alto 800', plate:'RJ14 CX 1190', val:185000, conf:'93%' },
+      { v:'cycle', hi:'साइकिल', en:'Cycle', model:'Atlas Goldline', plate:'—', val:4500, conf:'89%' },
+      { v:'tractor', hi:'ट्रैक्टर', en:'Tractor', model:'Mahindra 275 DI', plate:'RJ14 TR 6602', val:320000, conf:'97%' },
+    ];
+    this.langList = [
+      { code:'hi', label:'हिंदी', sub:'Hindi', active:true },
+      { code:'en', label:'English', sub:'अंग्रेज़ी', active:true },
+      { code:'mr', label:'मराठी', sub:'Marathi', active:false },
+      { code:'bn', label:'বাংলা', sub:'Bangla', active:false },
+      { code:'te', label:'తెలుగు', sub:'Telugu', active:false },
+      { code:'ta', label:'தமிழ்', sub:'Tamil', active:false },
+    ];
+    this.answerText = {};
+    const start = this.props.startLang || 'ask';
+    this.state = { phase: start==='ask'?'language':'incoming', lang: start==='ask'?'hi':start,
+      cursor:0, answers:{}, speaking:false, listening:false, muted:false, noMic:false,
+      transcript:'', seconds:0, scanPct:0, scanDone:false, refNo:'',
+      videoStage:'idle', videoPct:0, videoSec:0,
+      geoStage:'locating', geoPct:0,
+      assetStage:'select', assetSel:{}, assetPct:0 };
+    this.hindiVoice = null; this.ac = null;
+  }
+
+  visible(answers){ return this.plan.filter(s=>!s.when || s.when(answers)); }
+  current(){ const v=this.visible(this.state.answers); return v[Math.min(this.state.cursor, v.length-1)]; }
+
+  componentDidMount(){
+    if(window.speechSynthesis){
+      const load=()=>{ const vs=speechSynthesis.getVoices(); this.hindiVoice = vs.find(v=>/hi[-_]IN/i.test(v.lang)) || vs.find(v=>/hi/i.test(v.lang)) || null; };
+      load(); speechSynthesis.onvoiceschanged = load;
+    }
+  }
+  componentWillUnmount(){ [this.timer,this.scanTimer,this.vidTimer,this.geoTimer,this.assetTimer].forEach(clearInterval); if(window.speechSynthesis) speechSynthesis.cancel(); }
+
+  ensureAudio(){ try{ if(!this.ac) this.ac=new (window.AudioContext||window.webkitAudioContext)(); if(this.ac.state==='suspended') this.ac.resume(); }catch(e){} }
+  chime(){ if(!this.ac) return; const t=this.ac.currentTime; [659.25,987.77].forEach((f,i)=>{ const o=this.ac.createOscillator(),g=this.ac.createGain(); o.type='sine'; o.frequency.value=f; o.connect(g); g.connect(this.ac.destination); const s=t+i*0.14; g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.14,s+0.02); g.gain.exponentialRampToValueAtTime(.001,s+0.32); o.start(s); o.stop(s+0.34); }); }
+
+  onPickLang=(lg)=>{ if(!lg.active) return; this.setState({ lang:lg.code, phase:'incoming' }); };
+
+  answerCall=()=>{
+    this.ensureAudio(); this.chime();
+    clearInterval(this.timer);
+    this.timer=setInterval(()=>this.setState(s=>({seconds:s.seconds+1})),1000);
+    this.setState({ phase:'call' }, ()=>setTimeout(()=>this.onEnter(), 750));
+  };
+
+  speak(text){
+    if(this.state.muted || !window.speechSynthesis || !text) return;
+    const hi=this.state.lang==='hi';
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=hi?'hi-IN':'en-IN'; if(hi&&this.hindiVoice) u.voice=this.hindiVoice; u.rate=.95; u.pitch=1.05;
+    u.onstart=()=>this.setState({speaking:true});
+    u.onend=()=>this.setState({speaking:false});
+    try{ speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+  }
+  speakCurrent(){ const c=this.current(); if(c) this.speak(this.state.lang==='hi'?c.hi:c.en); }
+  onReplay=()=>this.speakCurrent();
+  onMute=()=>this.setState(s=>{ if(!s.muted && window.speechSynthesis) speechSynthesis.cancel(); return {muted:!s.muted, speaking:false}; });
+
+  advance=()=>{
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    this.setState(s=>{ const vis=this.visible(s.answers); return { cursor:Math.min(s.cursor+1,vis.length-1), transcript:'' }; }, ()=>this.onEnter());
+  };
+  onEnter(){
+    const c=this.current(); if(!c) return;
+    if(c.kind==='video'){ this.setState({videoStage:'idle',videoPct:0,videoSec:0}); }
+    if(c.kind==='geo'){ this.startGeo(); }
+    if(c.kind==='assets'){ this.setState({assetStage:'select',assetSel:{},assetPct:0}); }
+    if(c.kind==='sms'){ this.startScan(); }
+    if(c.kind==='confirm' && !this.state.refNo){ this.setState({refNo:'NB-'+Math.floor(100000+Math.random()*900000)}); }
+    setTimeout(()=>this.speakCurrent(),350);
+  }
+
+  startScan(){
+    this.setState({scanPct:0,scanDone:false}); clearInterval(this.scanTimer);
+    this.scanTimer=setInterval(()=>this.setState(s=>{ const p=Math.min(100,s.scanPct+4); if(p>=100){clearInterval(this.scanTimer); return {scanPct:100,scanDone:true};} return {scanPct:p}; }),110);
+  }
+  onRecord=()=>{
+    this.setState({videoStage:'rec',videoPct:0,videoSec:0}); clearInterval(this.vidTimer);
+    this.vidTimer=setInterval(()=>this.setState(s=>{ const p=Math.min(100,s.videoPct+2.2); const sec=Math.floor(p/100*6); if(p>=100){clearInterval(this.vidTimer); return {videoPct:100,videoSec:6,videoStage:'done'};} return {videoPct:p,videoSec:sec}; }),70);
+  };
+  startGeo(){
+    this.setState({geoStage:'locating',geoPct:0}); clearInterval(this.geoTimer);
+    this.geoTimer=setInterval(()=>this.setState(s=>{ const p=Math.min(100,s.geoPct+3); if(p>=100){clearInterval(this.geoTimer); return {geoPct:100,geoStage:'done'};} return {geoPct:p}; }),90);
+  }
+  toggleAsset=(v)=>{ if(this.state.assetStage!=='select') return; this.setState(s=>({assetSel:{...s.assetSel,[v]:!s.assetSel[v]}})); };
+  onScanAssets=()=>{
+    if(!Object.values(this.state.assetSel).some(Boolean)) return;
+    this.setState({assetStage:'scanning',assetPct:0}); clearInterval(this.assetTimer);
+    this.assetTimer=setInterval(()=>this.setState(s=>{ const p=Math.min(100,s.assetPct+3.5); if(p>=100){clearInterval(this.assetTimer); return {assetPct:100,assetStage:'done'};} return {assetPct:p}; }),80);
+  };
+
+  selectOption=(step,opt)=>{ this.answerText[step.id]={hi:opt.hi,en:opt.en}; this.setState(s=>({answers:{...s.answers,[step.id]:opt.v}}), this.advance); };
+  onContinue=()=>this.advance();
+  onRestart=()=>{
+    this.answerText={}; [this.scanTimer,this.timer,this.vidTimer,this.geoTimer,this.assetTimer].forEach(clearInterval);
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    const start=this.props.startLang||'ask';
+    this.setState({ phase:start==='ask'?'language':'incoming', cursor:0, answers:{}, transcript:'', scanPct:0, scanDone:false, refNo:'', speaking:false, listening:false, seconds:0, videoStage:'idle', videoPct:0, videoSec:0, geoStage:'locating', geoPct:0, assetStage:'select', assetSel:{}, assetPct:0 });
+  };
+
+  onListenStart=()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ this.setState({noMic:true}); return; }
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    try{
+      const r=new SR(); r.lang=this.state.lang==='hi'?'hi-IN':'en-IN'; r.interimResults=true; r.maxAlternatives=1;
+      r.onresult=e=>{ const t=Array.from(e.results).map(x=>x[0].transcript).join(' '); this.setState({transcript:t}); };
+      r.onerror=()=>this.setState({listening:false});
+      r.onend=()=>{ this.setState({listening:false}); this.matchTranscript(); };
+      this.rec=r; r.start(); this.setState({listening:true,transcript:''});
+    }catch(e){ this.setState({noMic:true}); }
+  };
+  onListenStop=()=>{ if(this.rec){ try{this.rec.stop();}catch(e){} } };
+  matchTranscript(){
+    const c=this.current(); if(!c||c.kind!=='choice') return;
+    const t=(this.state.transcript||'').toLowerCase(); if(!t) return;
+    const yes=/\b(yes|haan|ha|hai)\b|हाँ|हा/, no=/\b(no|nahi|nahin)\b|नहीं|नही/;
+    for(const o of c.options){
+      const words=o.en.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2);
+      const numMatch=(o.en.match(/\d[\d,]*/g)||[]).some(n=>t.includes(n.replace(/,/g,'')));
+      const wordMatch=words.some(w=>t.includes(w)) || (o.hi && t.includes(o.hi));
+      const yn=(o.v==='yes'&&yes.test(t))||(o.v==='no'&&no.test(t));
+      if(numMatch||wordMatch||yn){ this.selectOption(c,o); return; }
+    }
+  }
+
+  fmt(s){ const m=Math.floor(s/60),ss=s%60; return m+':'+String(ss).padStart(2,'0'); }
+  inr(n){ return '₹'+n.toLocaleString('en-IN'); }
+
+  buildSummary(){
+    const hi=this.state.lang==='hi', a=this.answerText, out=[];
+    const pick=o=>o?(hi?o.hi:o.en):'';
+    const workMap={poultry:hi?'मुर्गी पालन':'Poultry',fish:hi?'मछली पालन':'Fish farm',dairy:hi?'पशुपालन':'Dairy',horti:hi?'बागवानी':'Horticulture',fpo:'FPO'};
+    if(this.state.answers.work) out.push({k:hi?'व्यवसाय':'Business', v:workMap[this.state.answers.work]});
+    if(a.revenue) out.push({k:hi?'मासिक आय':'Monthly income', v:pick(a.revenue)});
+    if(a.loan) out.push({k:hi?'मौजूदा लोन':'Existing loan', v:pick(a.loan)+(a.emi?(' · '+pick(a.emi)):'')});
+    out.push({k:hi?'कार्यस्थल वीडियो':'Workplace video', v:hi?'रिकॉर्ड ✓':'Recorded ✓'});
+    out.push({k:hi?'स्थान (जियोटैग)':'Location (geotag)', v:hi?'बागपुरा, अजमेर':'Bagpura, Ajmer'});
+    const total=this.assetCatalog.filter(x=>this.state.assetSel[x.v]).reduce((s,x)=>s+x.val,0);
+    out.push({k:hi?'सत्यापित संपत्ति':'Verified assets', v: total?this.inr(total):(hi?'—':'—')});
+    out.push({k:hi?'सत्यापित UPI आय':'Verified UPI credits', v:'₹86,400 / mo'});
+    return out;
+  }
+
+  renderVals(){
+    const c=this.current(), hi=this.state.lang==='hi';
+    const vis=this.visible(this.state.answers);
+    const choiceSteps=vis.filter(s=>s.kind==='choice');
+    const idxInChoice=choiceSteps.indexOf(c);
+    const kind=c?c.kind:'choice';
+    const opts=(c&&c.options)? c.options.map(o=>({ label:hi?o.hi:o.en, sub:hi?o.en:o.hi, onSelect:()=>this.selectOption(c,o) })) : [];
+    const selResults=this.assetCatalog.filter(x=>this.state.assetSel[x.v]).map(x=>({ label:hi?x.hi:x.en, model:x.model, plate:x.plate, plateLabel: x.plate==='—'?'':(hi?'नंबर':'Plate'), value:this.inr(x.val), confidence:(hi?'मिलान ':'match ')+x.conf }));
+    const assetTotalVal=this.assetCatalog.filter(x=>this.state.assetSel[x.v]).reduce((s,x)=>s+x.val,0);
+    const anySel=Object.values(this.state.assetSel).some(Boolean);
+    return {
+      name:this.props.agentName||'सहेली',
+      chooseLang:this.state.phase==='language',
+      langs:this.langList.map(l=>({ label:l.label, sub:l.sub, soon:!l.active, op:l.active?1:.5, onSelect:()=>this.onPickLang(l) })),
+      incoming:this.state.phase==='incoming', onAnswer:this.answerCall,
+      kicker:hi?'नाबार्ड · वीडियो कॉल आ रही है':'NABARD · Incoming video call',
+      callSubtitle:hi?'आपका नाबार्ड ऋण साक्षात्कार':'Your NABARD loan interview',
+      ringingWord:hi?'घंटी बज रही है':'ringing',
+      answerHint:hi?'उत्तर देने के लिए टैप करें · आवाज़ बढ़ाएँ':'Tap to answer · turn up your volume',
+      liveWord:hi?'लाइव':'LIVE', speakingWord:(hi?(this.props.agentName||'सहेली')+' बोल रही हैं':(this.props.agentName||'Saheli')+' speaking'),
+      primary:c?(hi?c.hi:c.en):'', secondary:c?(hi?c.en:c.hi):'',
+      timerStr:this.fmt(this.state.seconds),
+      muted:this.state.muted, soundOn:!this.state.muted,
+      speaking:this.state.speaking, listening:this.state.listening, noMic:this.state.noMic,
+      noMicMsg:hi?'इस ब्राउज़र में आवाज़ उपलब्ध नहीं — ऊपर से उत्तर चुनें।':"Voice isn't available here — tap an answer above.",
+      isChoice:kind==='choice', isVideo:kind==='video', isGeo:kind==='geo', isAssets:kind==='assets', isSms:kind==='sms', isConfirm:kind==='confirm',
+      options:opts,
+      badge:(hi?'सवाल ':'Question ')+(idxInChoice>=0?idxInChoice+1:1)+' / '+choiceSteps.length,
+      listenHint:this.state.listening?(hi?'सुन रही हूँ…':'Listening…'):(hi?'उत्तर चुनें, या बोलने के लिए दबाएँ':'Tap an answer, or hold to speak'),
+      transcript:this.state.transcript, hasTranscript:!!this.state.transcript,
+      micLabel:this.state.listening?(hi?'सुन रही हूँ…':'Listening…'):(hi?'बोलने के लिए दबाएँ':'Hold to speak'),
+      micColor:this.state.listening?'#e5484d':'var(--color-accent)',
+      micAnim:this.state.listening?'pulseRed 1.4s infinite':'pulse 2.4s infinite',
+      onMute:this.onMute, onReplay:this.onReplay, onListenStart:this.onListenStart, onListenStop:this.onListenStop,
+      onContinue:this.onContinue, onRestart:this.onRestart,
+      continueWord:hi?'आगे बढ़ें':'Continue',
+      // video
+      vfLabel:hi?'कार्यस्थल वीडियो':'Workplace video',
+      vfHint:hi?'शेड, स्टॉक और उपकरण कैमरे में दिखाएँ — 6 सेकंड काफ़ी हैं।':'Show the shed, stock and equipment — 6 seconds is enough.',
+      recCta:hi?'रिकॉर्ड करें':'Record', onRecord:this.onRecord,
+      videoIdle:this.state.videoStage==='idle', videoRec:this.state.videoStage==='rec', videoDone:this.state.videoStage==='done',
+      videoPct:this.state.videoPct, videoTime:'0:0'+this.state.videoSec,
+      videoTags: hi?['शेड दिखा','स्टॉक','उपकरण']:['Shed seen','Stock','Equipment'],
+      // geo
+      geoLabel:hi?'कार्यस्थल जियोटैग':'Workplace geotag',
+      geoLocating:this.state.geoStage==='locating', geoDone:this.state.geoStage==='done', geoPct:this.state.geoPct,
+      geoStatus:hi?'GPS लॉक हो रहा है':'Locking GPS',
+      geoDoneWord:hi?'जियोटैग हो गया':'Location tagged',
+      geoVillage:hi?'गाँव बागपुरा':'Bagpura village',
+      geoDistrict:hi?'तहसील किशनगढ़, ज़िला अजमेर, राजस्थान':'Kishangarh, Ajmer, Rajasthan',
+      geoCoords:'26.4712° N, 74.6390° E', geoAcc:hi?'सटीकता ±6 मी':'±6 m',
+      geoContinueOp:this.state.geoStage==='done'?1:.45,
+      // assets
+      assetLabel:hi?'संपत्ति विश्लेषण':'Asset analysis',
+      assetSelect:this.state.assetStage==='select', assetScanning:this.state.assetStage==='scanning', assetDone:this.state.assetStage==='done',
+      assetSelectHint:hi?'आपके पास जो-जो है उसे चुनें, फिर स्कैन करें।':'Select what you own, then scan.',
+      assetChips:this.assetCatalog.map(x=>({ label:hi?x.hi:x.en, on:this.state.assetSel[x.v]?'1':'0', onToggle:()=>this.toggleAsset(x.v) })),
+      scanReadyOp:anySel?1:.45, onScanAssets:this.onScanAssets,
+      scanCta:hi?'स्कैन करें':'Scan assets',
+      scanStatus:hi?'पहचान हो रही है':'Identifying', assetPct:Math.round(this.state.assetPct),
+      assetResults:selResults, assetTotal:this.inr(assetTotalVal), assetTotalWord:hi?'कुल अनुमानित संपत्ति':'Total est. assets',
+      // sms
+      scanLabel:this.state.scanDone?(hi?'विश्लेषण पूरा':'Analysis complete'):(hi?'इनबॉक्स स्कैन':'Scanning inbox'),
+      msgWord:hi?'संदेश':'messages', perMonthWord:hi?'/ माह जमा':'/month credits',
+      scanSub:hi?'पिछले 6 महीने':'last 6 months',
+      creditsLabel:hi?'पहचानी गई आय':'Detected income credits',
+      scanCtaSms:this.state.scanDone?(hi?'सही है — आगे बढ़ें':'Looks right — continue'):(hi?'संदेश पढ़ रही हूँ…':'Reading messages…'),
+      continueOp:this.state.scanDone?1:.45,
+      consentNote:hi?'बिना सहमति कुछ सहेजा नहीं जाता · कोई भी जमा हटा सकते हैं':'Nothing stored without consent · skip any credit',
+      incomeEst:'₹86,400', credits:this.credits,
+      // confirm
+      sentTitle:hi?'नाबार्ड को भेज दिया':'Sent to NABARD',
+      refWord:hi?'रेफ़':'Ref', answersWord:hi?'उत्तर + UPI':'answers + UPI',
+      profileTitle:hi?'आपकी प्रोफ़ाइल एक नज़र में':'Your profile at a glance',
+      readinessWord:hi?'चुकौती तत्परता':'Repayment readiness', strongWord:hi?'मज़बूत':'Strong', scoreWord:hi?'सांकेतिक स्कोर':'indicative score',
+      confirmNote:hi?'नाबार्ड अधिकारी 3 कार्यदिवसों में कॉल करेंगे। अभी कोई दस्तावेज़ नहीं चाहिए — सहेली ने सब आवाज़, वीडियो और स्थान से दर्ज कर लिया।':'A NABARD officer will call within 3 working days. No documents needed now — Saheli captured everything by voice, video and location.',
+      restartWord:hi?'नया साक्षात्कार शुरू करें':'Start a new interview',
+      summary:this.buildSummary(), refNo:this.state.refNo||'NB-000000',
+      qTotal:Object.keys(this.answerText).length,
+    };
+  }
+}
+</script>
+</body>
+</html>
